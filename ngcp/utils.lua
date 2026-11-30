@@ -354,6 +354,12 @@ function us.ends(String,End)
    return End=='' or string.sub(String,-string.len(End))==End
 end
 
+-- escape a value used inside a single-quoted SQL string literal
+-- ('' quoting is safe also with sql_mode NO_BACKSLASH_ESCAPES)
+function us.sql_escape(str)
+   return (tostring(str):gsub("[\\']", { ["\\"] = "\\\\", ["'"] = "''" }))
+end
+
 -- Stack Table
 -- Uses a table as stack, use <table>:push(value) and <table>:pop()
 -- Lua 5.1 compatible

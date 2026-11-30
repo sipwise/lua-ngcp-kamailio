@@ -80,7 +80,7 @@ end
 
 function NGCPPeerPrefs:load_group(level, uuid, group_id)
     local con = assert(self.config:getDBConnection())
-    local query = self.group_query:format(uuid, group_id)
+    local query = self.group_query:format(utils.string.sql_escape(uuid), group_id)
     local cur = assert(con:execute(query))
 
     return self:_set_xavp(level, cur, query)
